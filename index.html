@@ -10,16 +10,68 @@
 </head>
 
 <body>
-  <h1>HTML Rocks!!</h1>
-  <ul>
-  <li><a href="/hello">Click here to say hello</a></li>
-  <li><button id="hello-link">Click Me!</button></li>
-  <li><button id="joke-button">Dad Joke!</button></li>
-  <script src="script.js"></script>
-  </ul>
-  <img src="funny.png" alt="Funny Image" width="300" height="200">
+  
+  <fieldset>
 
-  <h2 id="joke-display"></h2>
+    <legend>Status:</legend>
+      <label for="draft">Draft</label>
+      <input type="radio" id="draft" name="status" value="draft">
+      <label for="final">Final</label>
+      <input type="radio" id="final" name="status" value="final" checked>
+  </fieldset>
+  <p>Date:
+  <select name="date" id="date">
+    <!-- dates: March 20, March 24, April 2, April 6, April 13 -->
+      <option value="march20">March 20</option>
+      <option value="march24">March 24</option>
+      <option value="april2">April 2</option>
+      <option value="april6">April 6</option>
+      <option value="april13">April 13</option>
+  </select>
+  </p>
+  <fieldset>
+    
+    <legend>Players:</legend>
+    <input type="checkbox" id="player1" name="player1" value="player1">
+    <label for="player1">Aarav Agarwal</label>
+    </br>
+    <input type="checkbox" id="player2" name="player2" value="player2">
+    <label for="player2">Ava Johnson</label>
+    </br>
+    <input type="checkbox" id="player3" name="player3" value="player3">
+    <label for="player3">Julio Ortiz</label>
+    </br>
+    <input type="checkbox" id="player4" name="player4" value="player4">
+    <label for="player4">Liam Rubio</label>
+    </br>
+    <input type="checkbox" id="player5" name="player5" value="player5">
+    <label for="player5">Emma Witherspoon</label>
+  </fieldset>
+  </br>
+  <input type="submit" id="submitBtn" value="Submit">
+  <div id="output"></div>
+
+  <script>
+    // did use ai to help with this function, but I understand how it works and can explain it if needed
+    function myLineUp(event) {
+      event.preventDefault();
+      
+      const status = document.querySelector('input[name="status"]:checked').value;
+      const date = document.getElementById('date').value;
+      const players = Array.from(document.querySelectorAll('input[name^="player"]:checked'))
+        .map(checkbox => checkbox.nextElementSibling.textContent.trim());
+      
+      const selectedPlayers = players.length > 0 ? players.join(', ') : 'No players selected';
+      const lineupString = `Status: ${status} | Date: ${date} | Players: ${selectedPlayers}`;
+      
+      console.log(lineupString);
+      
+      const outputDiv = document.getElementById('output');
+      outputDiv.textContent = lineupString;
+      outputDiv.style.display = 'block';
+    }
+    document.getElementById('submitBtn').addEventListener('click', myLineUp);
+  </script>
 </body>
 
 </html>
